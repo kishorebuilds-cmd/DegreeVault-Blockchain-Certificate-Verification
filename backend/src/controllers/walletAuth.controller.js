@@ -1,4 +1,4 @@
-const JWT_SECRET = "degreevault_secret";
+const JWT_SECRET = process.env.JWT_SECRET || "degreevault_secret";
 
 const Student = require("../models/Student");
 const { ethers } = require("ethers");

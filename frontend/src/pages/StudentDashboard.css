@@ -167,3 +167,14 @@
 }
 
 .status-msg { font-family: 'Orbitron'; color: var(--neon-purple); letter-spacing: 3px; }
+
+@media (max-width: 900px) {
+  .vault-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .vault-content h2 {
+    font-size: 2rem;
+  }
+}

@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const JWT_SECRET = "degreevault_secret";
+const JWT_SECRET = process.env.JWT_SECRET || "degreevault_secret";
 
 module.exports = (req, res, next) => {
   const authHeader = req.headers.authorization;

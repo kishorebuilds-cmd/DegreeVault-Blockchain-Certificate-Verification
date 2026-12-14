@@ -11,8 +11,10 @@
   },
   "dependencies": {
     "axios": "^1.13.2",
+    "degreevault": "file:..",
     "ethers": "^6.16.0",
     "framer-motion": "^12.29.0",
+    "html5-qrcode": "^2.3.9",
     "lucide-react": "^0.563.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.0",

@@ -15,9 +15,23 @@ exports.issueCertificate = async (req, res) => {
       grade,
     } = req.body;
 
-    // 1️⃣ Validate file
+    // 1️⃣ Validate file & student wallet
     if (!req.file) {
       return res.status(400).json({ message: "Certificate file required" });
+    }
+
+    if (!ethers.isAddress(studentWallet)) {
+      return res.status(400).json({ message: "Invalid student wallet address" });
+    }
+
+    if (
+      !process.env.SEPOLIA_RPC_URL ||
+      !process.env.PRIVATE_KEY ||
+      !process.env.DEGREE_NFT_ADDRESS
+    ) {
+      return res.status(500).json({
+        message: "Blockchain environment variables are not configured",
+      });
     }
 
     // 2️⃣ Fetch university
@@ -93,6 +107,6 @@ const tokenId = transferEvent.args.tokenId.toString();
 
   } catch (err) {
     console.error("❌ Issue Certificate Error:", err);
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: err.message, error: err.message });
   }
 };

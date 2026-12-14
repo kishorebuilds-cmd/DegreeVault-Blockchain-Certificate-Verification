@@ -1,8 +1,14 @@
-console.log("PINATA SECRET:", process.env.PINATA_SECRET_KEY);
 const axios = require("axios");
 const FormData = require("form-data");
 
 exports.uploadToIPFS = async (buffer, filename) => {
+  const apiKey = process.env.PINATA_API_KEY;
+  const secretKey = process.env.PINATA_SECRET_KEY;
+
+  if (!apiKey || !secretKey) {
+    throw new Error("Pinata IPFS credentials are not configured");
+  }
+
   const formData = new FormData();
 
   formData.append("file", buffer, {
@@ -13,11 +19,11 @@ exports.uploadToIPFS = async (buffer, filename) => {
     "https://api.pinata.cloud/pinning/pinFileToIPFS",
     formData,
     {
-      maxBodyLength: "Infinity",
+      maxBodyLength: Infinity,
       headers: {
         ...formData.getHeaders(),
-        pinata_api_key: process.env.PINATA_API_KEY,
-        pinata_secret_api_key: process.env.PINATA_SECRET_KEY,
+        pinata_api_key: apiKey,
+        pinata_secret_api_key: secretKey,
       },
     }
   );

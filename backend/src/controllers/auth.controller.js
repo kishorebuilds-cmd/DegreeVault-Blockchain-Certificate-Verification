@@ -1,39 +1,23 @@
 const { generateToken } = require("../middleware/jwt.js");
 
 exports.universityLogin = (req, res) => {
-  const { email, password } = req.body;
-
-  if (email === "admin@university.com" && password === "admin123") {
-    const token = generateToken({
-      role: "university",
-      email,
-    });
-
-    return res.json({
-      message: "University login successful",
-      token,
-    });
-  }
-
-  return res.status(401).json({ message: "Invalid credentials" });
+  return res.status(410).json({
+    message: "Deprecated endpoint. Use /api/university/login instead.",
+  });
 };
 
 exports.studentLogin = (req, res) => {
-  const { regNo, phone } = req.body;
-
-  const token = generateToken({
-    role: "student",
-    regNo,
-  });
-
-  res.json({
-    message: "Student login successful",
-    token,
+  return res.status(410).json({
+    message: "Deprecated endpoint. Use MetaMask wallet login (/api/wallet/*).",
   });
 };
 
 exports.hrLogin = (req, res) => {
   const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({ message: "Email is required" });
+  }
 
   const token = generateToken({
     role: "hr",

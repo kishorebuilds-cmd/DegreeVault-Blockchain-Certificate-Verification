@@ -1,0 +1,120 @@
+.dv-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 6%;
+  background: rgba(5, 5, 8, 0.97);
+  border-bottom: 1px solid rgba(0, 243, 255, 0.55);
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  backdrop-filter: blur(12px);
+}
+
+.dv-nav-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.dv-nav-logo span {
+  color: #00f3ff;
+  text-shadow: 0 0 10px #00f3ff;
+}
+
+.dv-nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(0, 243, 255, 0.6);
+  color: #00f3ff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.dv-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: nowrap;
+}
+
+.dv-nav-btn {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  padding: 6px 10px;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.dv-nav-btn:hover,
+.dv-nav-btn.active {
+  color: #00f3ff;
+  text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+}
+
+.dv-nav-btn.accent {
+  border: 1px solid #00f3ff;
+  color: #00f3ff;
+  padding: 6px 14px;
+}
+
+.dv-nav-btn.accent:hover {
+  background: #00f3ff;
+  color: #000;
+}
+
+.dv-nav-btn.danger {
+  border: 1px solid rgba(255, 107, 107, 0.7);
+  color: #ff6b6b;
+  padding: 6px 14px;
+}
+
+.dv-nav-btn.danger:hover {
+  background: #ff6b6b;
+  color: #000;
+}
+
+@media (max-width: 820px) {
+  .dv-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dv-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(5, 5, 10, 0.98);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.5);
+    padding: 12px 6% 16px;
+    gap: 8px;
+  }
+
+  .dv-nav-links.open {
+    display: flex;
+  }
+
+  .dv-nav-btn {
+    text-align: left;
+    padding: 10px 12px;
+  }
+}

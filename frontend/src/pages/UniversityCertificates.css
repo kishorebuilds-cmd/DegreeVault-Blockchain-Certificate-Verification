@@ -119,9 +119,29 @@
 }
 
 .ledger-row code {
-  font-size: 0.8rem;
-  color: #555;
+  font-size: 0.85rem;
+  color: #94a3b8;
   word-break: break-all;
+}
+
+@media (max-width: 768px) {
+  .ledger-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .ledger-content {
+    width: 100%;
+  }
+
+  .ledger-row.technical {
+    grid-column: span 1;
+  }
+
+  .ledger-box h2 {
+    font-size: 2rem;
+  }
 }
 
 /* STATUS STAMP */

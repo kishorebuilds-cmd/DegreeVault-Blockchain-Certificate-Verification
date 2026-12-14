@@ -1,0 +1,19 @@
+{
+  "name": "degreevault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DegreeVault - Blockchain Academic Certificate Verification",
+  "scripts": {
+    "build": "npm --prefix frontend install && npm --prefix frontend run build",
+    "dev:backend": "node backend/src/server.js",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "dependencies": {
+    "@netlify/functions": "^7.0.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "ethers": "^6.16.0",
+    "jsonwebtoken": "^9.0.3",
+    "postgres": "^3.4.11"
+  }
+}

@@ -35,7 +35,7 @@ router.get("/", async (req, res) => {
     res.json({
       valid: true,
       certificate: {
-        university: certificate.universityId.name,
+        university: certificate.universityId?.name || "Unknown University",
         course: certificate.course,
         year: certificate.yearOfPassing,
         grade: certificate.grade,

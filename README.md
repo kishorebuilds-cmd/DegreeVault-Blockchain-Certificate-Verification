@@ -1,177 +1,156 @@
-DegreeVault – Blockchain Certificate Verification
-Overview
+# DegreeVault – Blockchain Academic Certificate Verification
 
-DegreeVault is a decentralized academic certificate verification system that uses Blockchain, IPFS, and NFTs to securely issue, store, and verify educational credentials.
+**Live App:** [https://degreevault-kishore.netlify.app](https://degreevault-kishore.netlify.app)
 
-Universities can issue tamper-proof certificates, students can own them in their wallets, and employers can instantly verify authenticity without contacting the university.
+DegreeVault is a full-stack decentralized academic credential platform built with **Ethereum (Sepolia)**, **IPFS (Pinata)**, **Supabase Postgres**, **Netlify Functions**, and **React (Vite)**. Universities issue tamper-proof **ERC-721 NFT** certificates, students claim and share them through a **MetaMask** wallet-authenticated vault, and employers/HR verify authenticity instantly against both the database and live blockchain state.
 
-The system eliminates certificate forgery by storing certificate hashes on the Ethereum blockchain while keeping certificate files on IPFS decentralized storage.
+---
 
-System Architecture
-University → Upload Certificate
-        ↓
-Backend Server (Node.js + Express)
-        ↓
-Generate SHA-256 Hash
-        ↓
-Upload Certificate → IPFS
-        ↓
-Store Hash + Metadata → Ethereum Blockchain
-        ↓
-Mint NFT Certificate → Student Wallet
-        ↓
-Generate QR Code
-        ↓
-Employer Verification
-Tech Stack
-Frontend
+## System Architecture
 
-React (Vite)
+```text
+University Dashboard (React + Vite)
+        │  Upload Certificate (PDF/Image ≤ 4 MB) + Student Details
+        ▼
+Netlify Function API (/api/* → netlify/functions/api.mjs)
+        ├──► Compute SHA-256 File Hash (node:crypto)
+        ├──► Pin Digital Asset to IPFS (Pinata)
+        ├──► Mint ERC-721 NFT on Ethereum Sepolia (Ethers.js v6)
+        └──► Store Metadata, Token ID, Tx Hash & IPFS URL in Supabase Postgres
+        │
+        ▼
+Student Vault (/student/dashboard) & Public Verifier (/verify)
+        ├──► Student Login: MetaMask EIP-191 Nonce Signature Auth
+        ├──► Scannable QR Code → /verify?tokenId=<id>
+        └──► HR Verification: Live Sepolia On-Chain Cross-Check,
+             Camera QR Scanner, & In-Browser SHA-256 Tamper Detection
+```
 
-CSS
+---
 
-Axios
+## Key Features
 
-Backend
+### 1. Admin Governance (`/admin`)
+- Password-protected Admin Portal (`/admin/login`) to review university registrations and ID proof links.
+- One-click **Approve / Revoke** access for universities with `All / Pending / Approved` filters.
 
-Node.js
+### 2. University Portal (`/university/dashboard`)
+- **Live Stats**: Tracks issued certificates, revoked certificates, verified students, and pending student verifications.
+- **Student Verification (`/university/students`)**: Approve or unverify registered students so they can access their MetaMask Vault.
+- **Certificate Issuance (`/university/issue`)**: Auto-fill verified student registration numbers and wallets, upload PDF/image assets (up to 4 MB), compute SHA-256 hash, pin to Pinata IPFS, and mint on Sepolia.
+- **Issued Ledger & Revocation (`/university/certificates`)**: Inspect minted certificates and revoke invalid certificates (`POST /api/certificates/:id/revoke`).
 
-Express.js
+### 3. Student Vault (`/student/dashboard`)
+- **Approved University Dropdown & Wallet Auto-Fill (`/student-register`)**: Fetches approved universities dynamically and connects MetaMask to fill wallet addresses.
+- **Passwordless MetaMask Login (`/login/student`)**: Backend nonce challenge + `personal_sign` signature verification (`ethers.verifyMessage`).
+- **Digital Credential Cards**: Displays inline image/PDF previews, Sepolia Etherscan links, IPFS downloads, revocation alerts, and scannable QR codes pointing to `/verify?tokenId=...`.
 
-MongoDB
+### 4. Public HR / Employer Verification (`/verify`)
+- **3-Way Lookup**: Verify by **NFT Token ID**, **Sepolia Transaction Hash**, or **SHA-256 Certificate Hash**.
+- **Live On-Chain Cross-Check**: Queries `ownerOf(tokenId)` and `degrees(tokenId)` directly on Sepolia to confirm on-chain ownership and certificate hash integrity.
+- **In-Browser Tamper Check**: Upload any PDF/image file to compute its SHA-256 hash locally via `crypto.subtle.digest` and verify it hasn't been altered.
+- **Camera QR Scanner**: Built-in `html5-qrcode` scanner for scanning student QR codes directly in the browser.
 
-JWT Authentication
+### 5. Smart Contract (`blockchain/contracts/DegreeNFT.sol`)
+- **ERC-721 (`DegreeVault Certificate` / `DVC`)** with OpenZeppelin `ERC721`, `ERC721URIStorage`, and `Ownable`.
+- Supports **Soulbound non-transferability** (blocks transfers after minting), **on-chain revocation (`revokeDegree`)**, **IPFS `tokenURI` (`mintDegreeWithURI`)**, and **authorized university minters (`setMinter`)**, verified with Hardhat unit tests (`blockchain/test/DegreeNFT.test.cjs`).
 
-Multer (File Upload)
+---
 
-Blockchain
+## Tech Stack
 
-Solidity Smart Contracts
+- **Frontend**: React 19, Vite 7, React Router 7, Ethers.js v6, `qrcode.react`, `html5-qrcode`, Axios
+- **Serverless API**: Netlify Functions (ESM Web `Request`/`Response` handler in `netlify/functions/api.mjs`), `postgres`, `bcryptjs`, `jsonwebtoken`, `ethers`
+- **Database**: Supabase Postgres (with Row-Level Security enabled on `universities`, `students`, and `certificates`)
+- **Blockchain**: Solidity `0.8.20`, OpenZeppelin Contracts `5.4.0`, Hardhat `2.22.1`, Ethereum Sepolia
+- **Storage**: IPFS via Pinata
 
-Hardhat
+---
 
-Ethers.js
+## Project Structure
 
-MetaMask
-
-Storage
-
-IPFS (InterPlanetary File System)
-
-Key Features
-Secure Certificate Issuance
-
-Universities can issue digital certificates which are hashed and stored on the blockchain to prevent tampering.
-
-NFT Certificate Ownership
-
-Each certificate is minted as an NFT and assigned to the student’s wallet.
-
-Decentralized Storage
-
-Certificates are stored on IPFS, ensuring secure and permanent storage.
-
-Instant Verification
-
-Employers can verify certificates instantly using QR codes or blockchain records.
-
-Wallet Authentication
-
-Students access certificates securely using MetaMask wallet login.
-
-Project Structure
+```text
 DegreeVault
-│
-├── backend
-│   ├── src
-│   │   ├── controllers
-│   │   ├── routes
-│   │   ├── models
-│   │   ├── middleware
-│   │   ├── services
-│   │   └── server.js
-│
-├── blockchain
-│   ├── contracts
-│   │   └── DegreeNFT.sol
-│   ├── scripts
-│   │   └── deploy.cjs
+├── netlify.toml                         # Netlify build, functions bundler, and /api + SPA redirects
+├── package.json                         # Root serverless dependencies (postgres, ethers, jwt, bcryptjs)
+├── netlify/
+│   ├── functions/api.mjs                # Production serverless REST API + Sepolia/Pinata integration
+│   └── lib/degreeNFT.abi.mjs            # Compiled DegreeNFT ABI
+├── frontend/
+│   ├── vite.config.js                   # Vite config + local /api dev proxy
+│   └── src/
+│       ├── App.jsx                      # Code-split React Router configuration
+│       ├── components/                  # Navbar, ProtectedRoute
+│       ├── pages/                       # Home, Admin, University, Student, and Verify pages
+│       └── utils/auth.js                # JWT decoding & role/expiry helpers
+├── blockchain/
+│   ├── contracts/DegreeNFT.sol          # ERC-721 Soulbound + Revocable Degree smart contract
+│   ├── scripts/deploy.cjs               # Sepolia deployment script
+│   ├── test/DegreeNFT.test.cjs          # Hardhat unit tests
 │   └── hardhat.config.cjs
-│
-└── frontend
-    ├── src
-    │   ├── pages
-    │   ├── components
-    │   └── utils
-    └── vite.config.js
-How It Works
+└── backend/                             # Legacy local Express/MongoDB server (kept for local reference)
+```
 
-University uploads certificate through the web dashboard
+---
 
-Backend generates SHA-256 hash of the certificate
+## Environment Variables
 
-Certificate file is stored on IPFS
+Configure these in **Netlify → Project configuration → Environment variables** (or in local `.env` files—never commit `.env` files):
 
-Hash and metadata are stored on the Ethereum blockchain
+### Server / Netlify Function Variables
+- `DATABASE_URL` — Supabase Postgres Transaction Pooler URI (`port 6543`, marked secret)
+- `JWT_SECRET` — Secret key used to sign/verify session JWTs (marked secret)
+- `ADMIN_PASSWORD` — Password for `/admin/login` (marked secret)
+- `SEPOLIA_RPC_URL` — Ethereum Sepolia RPC endpoint (e.g., Infura/Alchemy)
+- `PRIVATE_KEY` — Authorized minter / contract owner wallet private key (marked secret)
+- `DEGREE_NFT_ADDRESS` — Deployed `DegreeNFT` contract address on Sepolia
+- `PINATA_API_KEY` — Pinata IPFS API key
+- `PINATA_SECRET_KEY` — Pinata IPFS secret key (marked secret)
 
-NFT certificate is minted to the student's wallet
+### Frontend Build Variable
+- `VITE_DEGREE_NFT_ADDRESS` — Public `DegreeNFT` contract address on Sepolia (used for Etherscan links)
 
-QR code is generated for verification
+---
 
-Employers scan the QR code to verify authenticity
+## Local Development & Testing
 
-Installation
-Clone Repository
-git clone https://github.com/kishore1112006/DegreeVault-Blockchain-Certificate-Verification.git
-cd DegreeVault-Blockchain-Certificate-Verification
-Backend Setup
-cd backend
+### 1. Install Dependencies
+```bash
 npm install
-node src/server.js
-Blockchain Setup
-Start Hardhat Network
+npm --prefix frontend install
+npm --prefix blockchain install
+```
+
+### 2. Run Smart Contract Tests
+```bash
 cd blockchain
-npx hardhat node
-Deploy Smart Contract
-npx hardhat run scripts/deploy.cjs --network localhost
-Frontend Setup
-cd frontend
-npm install
-npm run dev
+npx hardhat test
+```
 
-Open in browser:
+### 3. Lint & Build Frontend
+```bash
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
 
-http://localhost:5173
-Environment Variables
+### 4. Run Full Stack Locally with Netlify CLI
+```bash
+npx netlify-cli dev
+```
 
-Create .env files in backend, frontend, and blockchain folders.
+### 5. Deploy to Netlify
+```bash
+npx netlify-cli deploy --prod
+```
 
-Example backend .env:
+---
 
-PORT=5000
-MONGO_URI=your_mongodb_connection
-JWT_SECRET=your_secret_key
-IPFS_API_URL=your_ipfs_url
-CONTRACT_ADDRESS=deployed_contract_address
-Future Improvements
-
-Multi-University support
-
-Certificate revocation system
-
-Public verification portal
-
-Mobile application integration
-
-License
+## License
 
 This project is licensed under the MIT License.
 
-Author
+## Author
 
-Kishore M
-B.Tech Computer Science
-Alliance College of Engineering and Design
-
-GitHub:
-https://github.com/kishore1112006
+**Kishore M**  
+B.Tech Computer Science — Alliance College of Engineering and Design  
+GitHub: [https://github.com/kishore1112006](https://github.com/kishore1112006)

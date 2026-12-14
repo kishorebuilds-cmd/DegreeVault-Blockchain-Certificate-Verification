@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const University = require("../models/University");
 
-const JWT_SECRET = "degreevault_secret";
+const JWT_SECRET = process.env.JWT_SECRET || "degreevault_secret";
 
 // University Signup
 exports.registerUniversity = async (req, res) => {

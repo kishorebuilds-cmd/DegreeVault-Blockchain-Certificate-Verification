@@ -1,127 +1,160 @@
-/* --- FULL CYBERPUNK LOGIN CSS --- */
+/* --- CYBERPUNK LOGIN CSS --- */
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap');
 
 :root {
   --neon-cyan: #00f3ff;
   --neon-purple: #bc00ff;
   --bg-dark: #050505;
-  --panel-bg: rgba(12, 12, 15, 0.95);
+  --panel-bg: rgba(12, 12, 15, 0.96);
   --text-dim: #94a3b8;
 }
 
 .login-page {
-  min-height: 100vh;
+  min-height: calc(100vh - 64px);
   background-color: var(--bg-dark);
   font-family: 'Rajdhani', sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
-  perspective: 1500px; /* Required for 3D tilt effect */
-  overflow: hidden;
+  padding: 36px 16px 88px;
+  overflow-x: hidden;
   position: relative;
-  /* Tech Grid Background */
-  background-image: 
+  background-image:
     linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
-/* HUD Scanlines */
 .login-page::before {
   content: "";
   position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
   background-size: 100% 4px;
   z-index: 10;
   pointer-events: none;
 }
 
-/* ================= LOGIN CARD ================= */
 .login-card {
-  width: 450px;
-  padding: 50px 40px;
+  width: 100%;
+  max-width: 460px;
+  padding: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 38px);
   background: var(--panel-bg);
-  border: 1px solid rgba(0, 243, 255, 0.2);
-  border-left: 4px solid var(--neon-cyan); /* Zoku accent */
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  border-left: 4px solid var(--neon-cyan);
+  border-radius: 2px;
   position: relative;
-  /* Angular Cyber Cut */
-  clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%);
-  transform-style: preserve-3d;
-  transition: transform 0.2s ease-out;
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
 }
 
 .login-card h2 {
   font-family: 'Orbitron', sans-serif;
-  font-size: 2.2rem; /* Massive typography */
+  font-size: clamp(1.45rem, 4vw, 2rem);
   color: #fff;
   text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 10px;
+  letter-spacing: 2px;
+  margin: 0 0 10px;
   text-shadow: 0 0 10px var(--neon-cyan);
+  overflow-wrap: break-word;
 }
 
 .subtitle {
   color: var(--neon-cyan);
-  font-family: 'Orbitron';
-  font-size: 0.8rem;
-  letter-spacing: 4px;
-  margin-bottom: 35px;
-  opacity: 0.8;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  margin: 0 0 26px;
+  opacity: 0.85;
+  text-transform: uppercase;
+  line-height: 1.5;
 }
 
-/* ================= INPUTS ================= */
 .login-card input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid #333;
-  padding: 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #334155;
+  border-radius: 2px;
+  padding: 14px 16px;
   color: #fff;
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-  /* Angled Input Cut */
-  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
-  transition: 0.3s;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  transition: 0.25s;
 }
 
 .login-card input:focus {
   outline: none;
   border-color: var(--neon-cyan);
-  background: rgba(0, 243, 255, 0.05);
-  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+  background: rgba(0, 243, 255, 0.06);
+  box-shadow: 0 0 14px rgba(0, 243, 255, 0.2);
 }
 
-/* ================= BUTTON ================= */
 .login-card button {
   width: 100%;
-  padding: 18px;
+  padding: 15px;
   background: var(--neon-cyan);
   color: #000;
-  font-family: 'Orbitron';
+  font-family: 'Orbitron', sans-serif;
   font-weight: 900;
-  font-size: 1.2rem; /* Increased button text */
-  border: none;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--neon-cyan);
+  border-radius: 2px;
   cursor: pointer;
-  margin-top: 20px;
-  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); /* Angular cut */
-  transition: 0.3s;
+  margin-top: 10px;
+  transition: 0.25s;
+}
+
+.login-card button.secondary-btn {
+  background: transparent;
+  color: var(--neon-cyan);
 }
 
 .login-card button:hover {
   background: #fff;
-  box-shadow: 0 0 30px var(--neon-cyan);
-  transform: translateY(-3px) scale(1.02);
+  border-color: #fff;
+  color: #000;
+  box-shadow: 0 0 24px rgba(0, 243, 255, 0.5);
 }
 
-/* Decorative Status Text */
+.auth-switch {
+  margin: 18px 0 6px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+.auth-switch a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.error {
+  color: #f472b6;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  margin: 4px 0 10px;
+  line-height: 1.4;
+}
+
 .login-card::after {
   content: "// SYSTEM.AUTH_ENCRYPTED";
   position: absolute;
-  bottom: 15px;
-  right: 40px;
-  font-family: 'Orbitron';
+  bottom: 10px;
+  right: 16px;
+  font-family: 'Orbitron', sans-serif;
   font-size: 0.6rem;
   color: var(--neon-cyan);
-  opacity: 0.4;
+  opacity: 0.6;
 }
